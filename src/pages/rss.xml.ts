@@ -13,8 +13,11 @@ function esc(value: string): string {
 
 export const GET: APIRoute = async () => {
   const posts = (await getPublishedPosts()).slice(0, 30);
-  const lastBuildDate =
-    posts.length > 0 ? posts[0].data.date.toUTCString() : new Date().toUTCString();
+  // 旧文被更新后 lastBuildDate 要跟着变，不能只看最新一篇
+  const latest = posts.map((p) => (p.data.updated ?? p.data.date).getTime());
+  const lastBuildDate = new Date(
+    latest.length > 0 ? Math.max(...latest) : Date.now(),
+  ).toUTCString();
 
   const items = posts
     .map((post) => {

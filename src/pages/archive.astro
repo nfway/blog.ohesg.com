@@ -1,13 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { formatDate, getPublishedPosts, postSlug, type BlogPost } from '../lib/posts';
+import { formatDate, getPublishedPosts, getYear, postSlug, type BlogPost } from '../lib/posts';
 import { CATEGORIES, SITE_TITLE } from '../lib/site';
 import { u } from '../lib/url';
 
 const posts = await getPublishedPosts();
 const byYear = new Map<number, BlogPost[]>();
 for (const post of posts) {
-  const year = post.data.date.getFullYear();
+  const year = getYear(post.data.date);
   const group = byYear.get(year) ?? [];
   group.push(post);
   byYear.set(year, group);

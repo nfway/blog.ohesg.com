@@ -38,7 +38,9 @@ const {
   jsonLd,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://ohesg.com').href;
+// /index.html 是重复 URL（Netlify 的 200 重写会直接以它作为地址），canonical 统一归一化到目录形式
+const canonicalPath = Astro.url.pathname.replace(/\/index\.html$/, '/');
+const canonical = new URL(canonicalPath, Astro.site ?? 'https://ohesg.com').href;
 
 const defaultJsonLd = {
   '@context': 'https://schema.org',
@@ -100,13 +102,24 @@ const schemaPayload = jsonLd ?? defaultJsonLd;
       })();
     </script>
 
-    <!-- 中文衬线标题字体（异步加载，不阻塞首屏；如离线部署可删掉这三行） -->
+    <!-- 中文衬线标题字体：异步加载，不阻塞首屏。
+         fonts.googleapis.com 在中国大陆不可达，同步的 <link rel="stylesheet"> 会把首屏卡到连接超时，
+         所以先用 media="print" 低优先级拉取，加载完成后再切回 media="all"。
+         如离线部署可删掉这一段。 -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&display=swap"
+      />
+    </noscript>
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content={type} />
@@ -121,45 +134,57 @@ const schemaPayload = jsonLd ?? defaultJsonLd;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(schemaPayload)} />
-
-    <!-- Google Analytics 4 -->
-    <script async src={`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS.ga4Id}`}></script>
-    <script is:inline define:vars={{ ga4Id: ANALYTICS.ga4Id }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-      gtag('config', ga4Id);
-    </script>
-
-    <!-- Umami -->
-    <script is:inline>
-      window.__ohesgUmamiNormalize = function (_type, payload) {
-        if (!payload || typeof payload.url !== 'string') return payload;
-        var path;
-        try {
-          path = new URL(payload.url, location.href).pathname;
-        } catch (_e) {
-          return payload;
-        }
-        if (path === '/cdn-cgi' || path.indexOf('/cdn-cgi/') === 0) return false;
-        var robots = document.querySelector('meta[name=robots]');
-        if (robots && /noindex/i.test(robots.getAttribute('content') || '')) return false;
-        payload.url = path.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/$/, '') || '/';
-        return payload;
-      };
-    </script>
+    {/* JSON-LD 里出现 "</script>" 会提前闭合脚本，把后续内容当 HTML 解析，所以转义掉 "<" */}
     <script
-      is:inline
-      defer
-      src="https://cloud.umami.is/script.js"
-      data-website-id={ANALYTICS.umamiWebsiteId}
-      data-before-send="__ohesgUmamiNormalize"
-    ></script>
+      type="application/ld+json"
+      set:html={JSON.stringify(schemaPayload).replace(/</g, '\\u003c')}
+    />
+
+    {
+      /* 只在正式构建里注入统计脚本，避免本地 dev 与预览流量污染 GA4 / Umami 数据 */
+      import.meta.env.PROD && (
+        <>
+          {/* Google Analytics 4 */}
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS.ga4Id}`}></script>
+          <script is:inline define:vars={{ ga4Id: ANALYTICS.ga4Id }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', ga4Id);
+          </script>
+
+          {/* Umami */}
+          <script is:inline>
+            window.__ohesgUmamiNormalize = function (_type, payload) {
+              if (!payload || typeof payload.url !== 'string') return payload;
+              var path;
+              try {
+                path = new URL(payload.url, location.href).pathname;
+              } catch (_e) {
+                return payload;
+              }
+              if (path === '/cdn-cgi' || path.indexOf('/cdn-cgi/') === 0) return false;
+              var robots = document.querySelector('meta[name=robots]');
+              if (robots && /noindex/i.test(robots.getAttribute('content') || '')) return false;
+              payload.url = path.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/$/, '') || '/';
+              return payload;
+            };
+          </script>
+          <script
+            is:inline
+            defer
+            src="https://cloud.umami.is/script.js"
+            data-website-id={ANALYTICS.umamiWebsiteId}
+            data-before-send="__ohesgUmamiNormalize"
+          ></script>
+        </>
+      )
+    }
   </head>
   <body>
+    <a class="skip-link" href="#main-content">跳到正文</a>
     <button
       type="button"
       class="icon-btn sidebar-expand-btn"
@@ -172,7 +197,7 @@ const schemaPayload = jsonLd ?? defaultJsonLd;
     <div class="page-shell">
       <Sidebar active={active} headings={headings} />
       <div class="main-col">
-        <main>
+        <main id="main-content" tabindex="-1">
           <slot />
         </main>
         <Footer />

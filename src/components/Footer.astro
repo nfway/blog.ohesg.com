@@ -1,10 +1,11 @@
 ---
+import { getYear } from '../lib/posts';
 import { AUTHOR } from '../lib/site';
 import { u } from '../lib/url';
 ---
 
 <footer class="site-footer">
-  <span>© {new Date().getFullYear()} {AUTHOR.penName}</span>
+  <span>© {getYear(new Date())} {AUTHOR.penName}</span>
   <div class="footer-links">
     <a href="https://ohesg.com/">ohESG 主站</a>
     <a href="https://ohesg.com/tool/">ESG 工具</a>

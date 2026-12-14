@@ -34,7 +34,7 @@ const tocItems = headings.filter((h) => h.depth === 2);
 <header class="mobile-bar">
   <div class="mobile-top-row">
     <div class="mobile-brand">
-      <a href="https://ohesg.com/" aria-label="ohESG 主站">
+      <a href="https://ohesg.com/" class="mobile-brand-mark" aria-label="ohESG 主站">
         <img src="https://media.ohesg.com/favicon.ico" alt="ohESG" width="20" height="20" class="brand-mark" />
       </a>
       <a href={u('/')}>{AUTHOR.penName} · {SITE_SHORT_TITLE}</a>
@@ -43,21 +43,27 @@ const tocItems = headings.filter((h) => h.depth === 2);
       <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
     </button>
   </div>
-  <nav class="mobile-nav-row" aria-label="博客分类与导航">
-    <a href={u('/')} class={active === 'home' ? 'active' : undefined}>全部</a>
-    {
-      CATEGORY_ORDER.map((slug) => (
-        <a href={u(`/category/${slug}/`)} class={active === slug ? 'active' : undefined}>
-          {CATEGORIES[slug].short}
-        </a>
-      ))
-    }
-    <a href={u('/archive/')} class={active === 'archive' ? 'active' : undefined}>归档</a>
-    <a href={u('/tag/')} rel="nofollow" class={active === 'tags' ? 'active' : undefined}>标签</a>
-    <a href={u('/rss.xml')}>RSS</a>
-    <a href="https://ohesg.com/service/">合作</a>
-  </nav>
 </header>
+
+{/* 导航行放在 sticky 顶栏之外：链接做到 44px 高后，顶栏只剩品牌与主题按钮可以吸顶 */}
+<nav class="mobile-nav-row" aria-label="博客分类与导航">
+  <a href={u('/')} class={active === 'home' ? 'active' : undefined} aria-current={active === 'home' ? 'page' : undefined}>全部</a>
+  {
+    CATEGORY_ORDER.map((slug) => (
+      <a
+        href={u(`/category/${slug}/`)}
+        class={active === slug ? 'active' : undefined}
+        aria-current={active === slug ? 'page' : undefined}
+      >
+        {CATEGORIES[slug].short}
+      </a>
+    ))
+  }
+  <a href={u('/archive/')} class={active === 'archive' ? 'active' : undefined} aria-current={active === 'archive' ? 'page' : undefined}>归档</a>
+  <a href={u('/tag/')} rel="nofollow" class={active === 'tags' ? 'active' : undefined} aria-current={active === 'tags' ? 'page' : undefined}>标签</a>
+  <a href={u('/rss.xml')}>RSS</a>
+  <a href="https://ohesg.com/service/">合作</a>
+</nav>
 
 {/* 桌面端左侧固定栏 */}
 <aside class="sidebar" aria-label="作者与博客导航">
@@ -113,7 +119,7 @@ const tocItems = headings.filter((h) => h.depth === 2);
     <div class="rail-section-label">栏目</div>
     <ul class="category-list">
       <li>
-        <a href={u('/')} class={`category-link ${active === 'home' ? 'active' : ''}`}>
+        <a href={u('/')} class={`category-link ${active === 'home' ? 'active' : ''}`} aria-current={active === 'home' ? 'page' : undefined}>
           <span>全部</span>
           <span class="category-count">{posts.length}</span>
         </a>
@@ -124,6 +130,7 @@ const tocItems = headings.filter((h) => h.depth === 2);
             <a
               href={u(`/category/${slug}/`)}
               class={`category-link ${active === slug ? 'active' : ''}`}
+              aria-current={active === slug ? 'page' : undefined}
             >
               <span>{CATEGORIES[slug].label}</span>
               <span class="category-count">{counts.get(slug) ?? 0}</span>
@@ -161,6 +168,7 @@ const tocItems = headings.filter((h) => h.depth === 2);
             <a
               href={href}
               class={isActive ? 'active' : undefined}
+              aria-current={isActive ? 'page' : undefined}
               rel={item.nofollow ? 'nofollow' : undefined}
             >
               {item.label}

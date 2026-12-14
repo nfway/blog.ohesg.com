@@ -56,7 +56,7 @@ export const CATEGORY_ORDER: PostCategory[] = ['notes', 'essays'];
 // 侧边栏与移动端次级导航链接（站内路径会自动经 u() 带上 /blog/ 前缀）
 export const NAV_LINKS: ReadonlyArray<{ label: string; href: string; nofollow?: boolean }> = [
   { label: '归档', href: '/archive/' },
-  { label: '话题', href: '/tag/', nofollow: true },
+  { label: '标签', href: '/tag/', nofollow: true },
   { label: 'RSS', href: '/rss.xml' },
   { label: '关于', href: 'https://ohesg.com/service/' },
 ];
