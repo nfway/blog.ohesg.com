@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostItem from '../../components/PostItem.astro';
+import { getPublishedPosts } from '../../lib/posts';
+import { CATEGORIES, CATEGORY_ORDER, SITE_TITLE, type PostCategory } from '../../lib/site';
+
+export async function getStaticPaths() {
+  return CATEGORY_ORDER.map((category) => ({
+    params: { category },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: PostCategory;
+}
+
+const { category } = Astro.props;
+const posts = (await getPublishedPosts()).filter((p) => p.data.category === category);
+const catMeta = CATEGORIES[category];
+---
+
+<BaseLayout
+  title={`${catMeta.label} · ${SITE_TITLE}`}
+  description={catMeta.desc}
+  active={category}
+  noindex={posts.length === 0}
+>
+  <header class="stream-header">
+    <h1>{catMeta.label}</h1>
+    <p>{catMeta.desc}</p>
+  </header>
+
+  {
+    posts.length > 0 ? (
+      <section class="post-list">
+        {posts.map((post) => <PostItem post={post} />)}
+      </section>
+    ) : (
+      <p style="color: var(--ink-secondary); margin-top: 24px;">
+        这个分类还在攒第一篇，过几天回来看看。
+      </p>
+    )
+  }
+</BaseLayout>

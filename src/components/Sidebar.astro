@@ -1,0 +1,173 @@
+---
+import { getPublishedPosts } from '../lib/posts';
+import {
+  AUTHOR,
+  CATEGORIES,
+  CATEGORY_ORDER,
+  NAV_LINKS,
+  SITE_SHORT_TITLE,
+  type PostCategory,
+} from '../lib/site';
+import { u } from '../lib/url';
+
+export interface HeadingItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+export interface Props {
+  active?: 'home' | PostCategory | 'archive' | 'tags';
+  headings?: HeadingItem[];
+}
+
+const { active, headings = [] } = Astro.props;
+const posts = await getPublishedPosts();
+const counts = new Map<string, number>();
+for (const p of posts) {
+  counts.set(p.data.category, (counts.get(p.data.category) ?? 0) + 1);
+}
+const tocItems = headings.filter((h) => h.depth === 2);
+---
+
+{/* 移动端顶部导航栏 */}
+<header class="mobile-bar">
+  <div class="mobile-top-row">
+    <div class="mobile-brand">
+      <a href="https://ohesg.com/" aria-label="ohESG 主站">
+        <img src="https://media.ohesg.com/favicon.ico" alt="ohESG" width="20" height="20" class="brand-mark" />
+      </a>
+      <a href={u('/')}>{AUTHOR.penName} · {SITE_SHORT_TITLE}</a>
+    </div>
+    <button type="button" class="icon-btn" data-theme-toggle aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-nav-row" aria-label="博客分类与导航">
+    <a href={u('/')} class={active === 'home' ? 'active' : undefined}>全部</a>
+    {
+      CATEGORY_ORDER.map((slug) => (
+        <a href={u(`/category/${slug}/`)} class={active === slug ? 'active' : undefined}>
+          {CATEGORIES[slug].short}
+        </a>
+      ))
+    }
+    <a href={u('/archive/')} class={active === 'archive' ? 'active' : undefined}>归档</a>
+    <a href={u('/tag/')} rel="nofollow" class={active === 'tags' ? 'active' : undefined}>标签</a>
+    <a href={u('/rss.xml')}>RSS</a>
+    <a href="https://ohesg.com/service/">合作</a>
+  </nav>
+</header>
+
+{/* 桌面端左侧固定栏 */}
+<aside class="sidebar" aria-label="作者与博客导航">
+  <div class="site-crumb">
+    <a href="https://ohesg.com/">
+      <img src="https://media.ohesg.com/favicon.ico" alt="" width="18" height="18" class="brand-mark" />
+      <span>ohESG 主站</span>
+    </a>
+    <div class="rail-icon-actions">
+      <button
+        type="button"
+        class="icon-btn"
+        data-theme-toggle
+        aria-label="切换深浅色主题"
+        title="切换深浅色主题"
+      >
+        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+      <button
+        type="button"
+        class="icon-btn sidebar-toggle-btn"
+        data-sidebar-toggle
+        aria-label="隐藏左侧边栏"
+        title="隐藏左侧边栏"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="author-masthead">
+    <div class="author-identity">
+      <img
+        src={AUTHOR.avatar}
+        alt={AUTHOR.name}
+        width="50"
+        height="50"
+        class="author-avatar"
+        loading="eager"
+        onerror="this.style.display='none'"
+      />
+      <div>
+        <div class="author-name-row">
+          <a href={u('/')} class="blog-title-link">{AUTHOR.penName}</a>
+        </div>
+        <div class="author-sub">{AUTHOR.location}</div>
+      </div>
+    </div>
+    <p class="author-bio">{AUTHOR.bio}</p>
+  </div>
+
+  <nav aria-label="文章分类">
+    <div class="rail-section-label">栏目</div>
+    <ul class="category-list">
+      <li>
+        <a href={u('/')} class={`category-link ${active === 'home' ? 'active' : ''}`}>
+          <span>全部</span>
+          <span class="category-count">{posts.length}</span>
+        </a>
+      </li>
+      {
+        CATEGORY_ORDER.map((slug) => (
+          <li>
+            <a
+              href={u(`/category/${slug}/`)}
+              class={`category-link ${active === slug ? 'active' : ''}`}
+            >
+              <span>{CATEGORIES[slug].label}</span>
+              <span class="category-count">{counts.get(slug) ?? 0}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  {
+    tocItems.length >= 2 && (
+      <nav class="toc-box" aria-label="本文目录">
+        <div class="rail-section-label">本文目录</div>
+        <ul class="toc-list">
+          {tocItems.map((h) => (
+            <li>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+
+  <div class="rail-footer">
+    <div class="rail-links">
+      {
+        NAV_LINKS.map((item) => {
+          const href = u(item.href);
+          const isActive =
+            (item.href === '/archive/' && active === 'archive') ||
+            (item.href === '/tag/' && active === 'tags');
+          return (
+            <a
+              href={href}
+              class={isActive ? 'active' : undefined}
+              rel={item.nofollow ? 'nofollow' : undefined}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostItem from '../components/PostItem.astro';
+import { getPublishedPosts } from '../lib/posts';
+import { SITE_DESCRIPTION, SITE_TAGLINE, SITE_TITLE } from '../lib/site';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION} active="home">
+  <header class="home-kicker">
+    <h1 class="home-kicker-title">{SITE_TITLE}</h1>
+    <span class="home-kicker-sub">{SITE_TAGLINE}</span>
+  </header>
+
+  <section class="post-list" aria-label="文章列表">
+    {posts.map((post) => <PostItem post={post} />)}
+  </section>
+</BaseLayout>

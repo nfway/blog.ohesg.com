@@ -1,0 +1,30 @@
+---
+import { estimateReadingMinutes, formatDate, getExcerpt, postSlug, type BlogPost } from '../lib/posts';
+import { CATEGORIES } from '../lib/site';
+import { u } from '../lib/url';
+
+export interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const slug = postSlug(post);
+const href = u(`/${slug}/`);
+const catMeta = CATEGORIES[post.data.category];
+const dateStr = formatDate(post.data.date);
+const isNote = post.data.category === 'notes';
+const excerpt = getExcerpt(post, isNote ? 240 : 150);
+const minutes = estimateReadingMinutes(post.body);
+---
+
+<article class={`post-item ${isNote ? 'post-item--note' : ''}`}>
+  <div class="post-meta-row">
+    <time class="post-date" datetime={dateStr}>{dateStr}</time>
+    <a class="post-cat-link" href={u(`/category/${post.data.category}/`)}>{catMeta.label}</a>
+    <span>{minutes} 分钟</span>
+  </div>
+  <h2 class="post-item-title">
+    <a href={href}>{post.data.title}</a>
+  </h2>
+  {excerpt && <p class="post-item-excerpt">{excerpt}</p>}
+</article>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TITLE } from '../lib/site';
+import { u } from '../lib/url';
+---
+
+<BaseLayout
+  title={`页面未找到 · ${SITE_TITLE}`}
+  description="你访问的博客页面不存在或已移动。"
+  noindex={true}
+>
+  <header class="stream-header">
+    <h1>页面没有找到</h1>
+    <p>这篇笔记可能换了地址，或者还留在草稿箱里。</p>
+  </header>
+
+  <div class="prose">
+    <p>可以从下面几个入口继续逛：</p>
+    <ul>
+      <li><a href={u('/')}>博客首页</a>：看最近的短记和观察</li>
+      <li><a href={u('/archive/')}>全部归档</a>：按年份翻全部文章</li>
+      <li><a href="https://ohesg.com/">ohESG 主站</a>：标准解读与资料百科</li>
+      <li><a href="https://ohesg.com/tool/">ESG 工具箱</a>：双重要性、CBAM、MSCI 等实用工具</li>
+      <li><a href="https://ohesg.com/service/">服务与合作</a>：咨询对接与联系我</li>
+    </ul>
+  </div>
+</BaseLayout>

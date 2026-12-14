@@ -1,0 +1,15 @@
+---
+import { AUTHOR } from '../lib/site';
+import { u } from '../lib/url';
+---
+
+<footer class="site-footer">
+  <span>© {new Date().getFullYear()} {AUTHOR.penName}</span>
+  <div class="footer-links">
+    <a href="https://ohesg.com/">ohESG 主站</a>
+    <a href="https://ohesg.com/tool/">ESG 工具</a>
+    <a href="https://news.ohesg.com/">ESG 资讯</a>
+    <a href="https://ohesg.com/service/">服务与合作</a>
+    <a href={u('/rss.xml')}>RSS</a>
+  </div>
+</footer>

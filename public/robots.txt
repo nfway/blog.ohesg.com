@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ohesg.com/blog/sitemap.xml
