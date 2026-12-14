@@ -803,6 +803,9 @@ main:focus {
     grid-template-columns: 1fr;
     gap: 24px;
     padding: 0 18px 56px;
+    /* 平板视口下正文列保持与桌面端同宽，避免单行过长 */
+    max-width: calc(var(--content-width) + 36px);
+    margin-inline: auto;
   }
 
   .sidebar {
@@ -1000,5 +1003,17 @@ html[data-sidebar='hidden'] .sidebar-expand-btn {
   .sidebar-expand-btn,
   html[data-sidebar='hidden'] .sidebar-expand-btn {
     display: none;
+  }
+}
+
+/* 触屏上的独立导航控件统一到 44px 高（放在文件末尾，确保覆盖前面的基线规则） */
+@media (max-width: 899px) {
+  .tag-pill,
+  .tag-link,
+  .footer-links a,
+  .post-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }

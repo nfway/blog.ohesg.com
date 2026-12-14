@@ -58,5 +58,5 @@ export const NAV_LINKS: ReadonlyArray<{ label: string; href: string; nofollow?: 
   { label: '归档', href: '/archive/' },
   { label: '标签', href: '/tag/', nofollow: true },
   { label: 'RSS', href: '/rss.xml' },
-  { label: '关于', href: 'https://ohesg.com/service/' },
+  { label: '服务与合作', href: 'https://ohesg.com/service/' },
 ];

@@ -81,11 +81,11 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <article>
-    <div class="article-crumb">
+    <nav class="article-crumb" aria-label="面包屑">
       <a href={u('/')}>博客</a>
       <span> / </span>
       <a href={u(`/category/${post.data.category}/`)}>{catMeta.label}</a>
-    </div>
+    </nav>
 
     <header class="article-header">
       <h1>{post.data.title}</h1>

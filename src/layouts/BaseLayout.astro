@@ -189,6 +189,7 @@ const schemaPayload = jsonLd ?? defaultJsonLd;
       type="button"
       class="icon-btn sidebar-expand-btn"
       data-sidebar-toggle
+      aria-controls="blog-sidebar"
       aria-label="展开左侧边栏"
       title="展开左侧边栏"
     >
@@ -249,6 +250,11 @@ const schemaPayload = jsonLd ?? defaultJsonLd;
               localStorage.setItem(sidebarKey, isHidden ? 'visible' : 'hidden');
             } catch (_e) {}
             syncSidebarState(!isHidden);
+            // 收起后原按钮被隐藏，焦点移到展开按钮；展开后同理移回收起按钮
+            var focusTarget = isHidden
+              ? document.querySelector('.sidebar-toggle-btn')
+              : document.querySelector('.sidebar-expand-btn');
+            if (focusTarget) focusTarget.focus();
           });
         });
       })();

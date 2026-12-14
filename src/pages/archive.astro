@@ -32,7 +32,9 @@ const years = [...byYear.keys()].sort((a, b) => b - a);
         <ul class="archive-list">
           {(byYear.get(year) ?? []).map((post) => (
             <li>
-              <span class="post-date">{formatDate(post.data.date)}</span>
+              <time class="post-date" datetime={formatDate(post.data.date)}>
+                {formatDate(post.data.date)}
+              </time>
               <a class="archive-cat" href={u(`/category/${post.data.category}/`)}>
                 {CATEGORIES[post.data.category].short}
               </a>
