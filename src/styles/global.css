@@ -5,6 +5,8 @@
   --border: #e1e3dc;
   --border-strong: #c8ccc2;
   --ink: #141917;
+  --ink-prose: #3e4642;
+  --ink-strong: #2c332f;
   --ink-secondary: #515c57;
   --accent: #136c39;
   --accent-hover: #0d4f29;
@@ -24,6 +26,8 @@
   --border: #28312c;
   --border-strong: #39453f;
   --ink: #e7ebe8;
+  --ink-prose: #bcc6c0;
+  --ink-strong: #d2dad5;
   --ink-secondary: #98a49d;
   --accent: #52b780;
   --accent-hover: #74cc9c;
@@ -519,7 +523,7 @@ main:focus {
   font-weight: 400;
   line-height: 1.75;
   letter-spacing: 0.01em;
-  color: var(--ink);
+  color: var(--ink-prose);
   overflow-wrap: break-word;
   word-wrap: break-word;
   line-break: strict;
@@ -562,8 +566,8 @@ main:focus {
 }
 
 .prose strong {
-  font-weight: 600;
-  color: var(--ink);
+  font-weight: 500;
+  color: var(--ink-strong);
 }
 
 .prose em {
