@@ -5,9 +5,9 @@ export const BASE_PATH = '/blog';
 
 export const SITE_TITLE = 'ohESG博客';
 export const SITE_SHORT_TITLE = 'blog';
-export const SITE_TAGLINE = '当你们谈论ESG时，我在谈论什么';
+export const SITE_TAGLINE = '当谈论ESG时，我在谈论什么';
 export const SITE_DESCRIPTION =
-  'Blog by ohesg. Build first. Clarity follows.';
+  '围绕ohesg.com的构建：工具、功能、流程等；与ESG议题的一切：管理、实践与绩效';
 
 export const AUTHOR = {
   id: 'https://cv.ohesg.com/#person',
@@ -16,7 +16,7 @@ export const AUTHOR = {
   jobTitle: '资深可持续发展顾问',
   location: '成都',
   avatar: 'https://cv.ohesg.com/_content/avator.jpg',
-  bio: '常驻成都，做企业可持续发展与 ESG 咨询近十年。公众号：出海ESG指南（oohesg）',
+  bio: '半马爱好者，做企业可持续发展与 ESG 咨询近十年。公众号：出海ESG指南（oohesg）',
   wechat: '出海ESG指南（oohesg）',
   url: 'https://cv.ohesg.com/',
   sameAs: [
