@@ -68,6 +68,7 @@ ohESG 博客源站，采用 Astro 7 纯静态构建与「墨笺」双栏编辑�
 - **RSS 订阅源（`/blog/rss.xml`）**：`src/pages/rss.xml.ts`（输出最近 30 篇）
 - **主站首页联动 JSON 接口（`/blog/feed/latest.json`）**：`src/pages/feed/latest.json.ts`（输出最近 6 篇可收录文章）
 - **路径与 Markdown 摘要工具**：`src/lib/url.ts`、`src/lib/posts.ts`
+- **Open Graph 分享图（`/blog/og/*.jpg`）**：`src/lib/og.ts` 负责版式与几何母题，`src/pages/og/default.jpg.ts` 输出默认图，`src/pages/og/[slug].jpg.ts` 按文章标题/分类/日期/标签输出 1200×630 JPEG（构建时由 `sharp` 栅格化）
 
 ---
 

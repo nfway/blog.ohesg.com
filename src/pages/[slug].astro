@@ -40,6 +40,7 @@ const updatedStr = post.data.updated ? formatDate(post.data.updated) : undefined
 const minutes = estimateReadingMinutes(post.body);
 const description = getExcerpt(post, 150);
 const pageUrl = absUrl(`/${slug}/`);
+const ogImagePath = `/og/${slug}.jpg`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -48,6 +49,7 @@ const jsonLd = {
   description,
   url: pageUrl,
   mainEntityOfPage: pageUrl,
+  image: [absUrl(ogImagePath)],
   datePublished: post.data.date.toISOString(),
   ...(post.data.updated ? { dateModified: post.data.updated.toISOString() } : {}),
   inLanguage: 'zh-CN',
@@ -79,6 +81,7 @@ const jsonLd = {
   publishedTime={post.data.date.toISOString()}
   modifiedTime={post.data.updated?.toISOString()}
   jsonLd={jsonLd}
+  ogImage={ogImagePath}
 >
   <article>
     <nav class="article-crumb" aria-label="面包屑">

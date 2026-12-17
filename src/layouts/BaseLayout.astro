@@ -10,7 +10,7 @@ import {
   SITE_TITLE,
   type PostCategory,
 } from '../lib/site';
-import { u } from '../lib/url';
+import { absUrl, u } from '../lib/url';
 
 export interface Props {
   title: string;
@@ -23,6 +23,7 @@ export interface Props {
   publishedTime?: string;
   modifiedTime?: string;
   jsonLd?: Record<string, unknown>;
+  ogImage?: string;
 }
 
 const {
@@ -36,11 +37,13 @@ const {
   publishedTime,
   modifiedTime,
   jsonLd,
+  ogImage = '/og/default.jpg',
 } = Astro.props;
 
 // /index.html 是重复 URL（Netlify 的 200 重写会直接以它作为地址），canonical 统一归一化到目录形式
 const canonicalPath = Astro.url.pathname.replace(/\/index\.html$/, '/');
 const canonical = new URL(canonicalPath, Astro.site ?? 'https://ohesg.com').href;
+const ogImageUrl = absUrl(ogImage);
 
 const defaultJsonLd = {
   '@context': 'https://schema.org',
@@ -48,6 +51,7 @@ const defaultJsonLd = {
   name: SITE_TITLE,
   description: SITE_DESCRIPTION,
   url: 'https://ohesg.com/blog/',
+  image: [ogImageUrl],
   inLanguage: 'zh-CN',
   author: {
     '@type': 'Person',
@@ -128,11 +132,18 @@ const schemaPayload = jsonLd ?? defaultJsonLd;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content={title} />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={title} />
 
     {/* JSON-LD 里出现 "</script>" 会提前闭合脚本，把后续内容当 HTML 解析，所以转义掉 "<" */}
     <script
