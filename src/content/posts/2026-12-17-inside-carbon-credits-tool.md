@@ -5,8 +5,8 @@ category: essays
 summary: 欧盟 CBAM 进入正式期，国际客户的碳中和要求也在收紧，不少出海企业急着买碳信用却屡屡踩坑。这篇记一下 ohesg.com/tool/carbon-credits/ 两天半的搭建过程、数据结构化思路，以及企业该去哪一页找答案。
 tags:
   - ohESG
-  - 碳信用
-  - 碳核证
+  - 工具
+  - 碳相关
   - CBAM
 related:
   - title: CBAM专题（含英文）
