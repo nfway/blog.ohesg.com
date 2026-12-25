@@ -1,5 +1,5 @@
 ---
-title:中文ESG网址导航上线
+title: 中文ESG网址导航上线
 date: 2026-12-25T19:20:00+08:00
 category: notes
 summary: 把原来的 /tool/nav/ 重新整理成了 ohesg.com/123，收了 50 个高频 ESG 官网入口、103 家国际机构档案，顺手放了两个纯本地排版小工具。
