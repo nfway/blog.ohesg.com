@@ -4,7 +4,7 @@ date: 2026-12-25T19:20:00+08:00
 category: notes
 summary: 把原来的 /tool/nav/ 重新整理成了 ohesg.com/123，收了 50 个高频 ESG 官网入口、103 家国际机构档案，顺手放了两个纯本地排版小工具。
 tags:
-  - ohesg
+  - ohESG
   - 工具
 related:
   - title: ohESG 123 · ESG 网址导航

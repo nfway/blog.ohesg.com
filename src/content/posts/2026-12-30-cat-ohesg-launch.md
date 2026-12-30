@@ -4,7 +4,7 @@ date: 2026-12-30T18:20:00+08:00
 category: notes
 summary: 独立漫画站 ohesg.com/cat 正式上线。让ESG多一点“猫片”味，多一点情绪，也让这些ESG相关的法律法规、标准往普通人理解的领域更进一步。
 tags:
-  - ohesg
+  - ohESG
   - ESG
 related:
   - title: 猫说ESG 首页
